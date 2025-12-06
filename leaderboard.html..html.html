@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lurkr Leaderboard Simple</title>
+    <style> 
+        table th, table td {
+          color: white;
+          font-family: 'Georgia, serif', monospace;
+        }
+
+        h1 { font-family: Georgia, serif; }
+        h6 { font-family: Georgia, serif; }
+        body { font-family: sans-serif; background-color: #000000; margin: 0px; }
+        .leaderboard-container { background-color: black; padding: 20px; border-radius: 0px; box-shadow: 0 0 00px rgba(0,0,0,0.1); }
+        table { width: 200%; border-collapse: collapse; }
+        th, td { padding: 20px; text-align: left; border-bottom: 3.5px solid #ffdd00; }
+        th { background-color: #ffdd00; color: white; }
+        tr:nth-child(even) { background-color: #000000; }
+        table th, table td {
+    color: white;
+}
+    </style>
+</head>
+<body>
+
+    <div class="leaderboard-container">
+        <h1 style="color: #ffdd00; font-size: 38.38px;" >Golden Studios Leaderboard 🏆 </h1>
+        <h6 style="color: #ffffff; font-size: 10px;" >Bienvenido a la learboard de Golden Studios, donde podrás ver a los mejores miembros con más nivel, experiencia y mensajes enviados.</h6>
+        <table id="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Name</th>
+                    <th>Level</th>
+                    <th>EXP</th>
+                    <th>Messages</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+                <!-- Aquí se insertarán los datos -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Tus datos de ejemplo (puedes reemplazar esto con tus datos reales)
+        const exportData = { 
+            levels: [
+                { avatar: null, level: 4, messageCount: 40, tag: "Banitas", userId: "1", xp: 758 },
+                { avatar: null, level: 4, messageCount: 47, tag: "IDK", userId: "2", xp: 642 },
+                { avatar: null, level: 2, messageCount: 16 , tag: "Dark", userId: "3", xp: 200 },
+                { avatar: null, level: 1, messageCount: 8 , tag: "Galleta Navideña (temporal)", userId: "4", xp: 144 },
+                { avatar: null, level: 0, messageCount: 6 , tag: "Goku", userId: "5", xp: 74 },
+                { avatar: null, level: 0, messageCount: 3 , tag: "Chescofrio", userId: "6", xp: 42 },
+                { avatar: null, level: 0, messageCount: 1 , tag: "Chaotic Warrior", userId: "7", xp: 5 },
+                { avatar: null, level: 0, messageCount: 1 , tag: "Darky", userId: "8", xp: 4 },
+                { avatar: null, level: 0, messageCount: 1 , tag: "Zaki", userId: "9", xp: 2 },
+            ]
+        };
+
+        function displayLeaderboard() {
+            const tableBody = document.getElementById('leaderboard-body');
+            
+            // 1. Ordenar los datos (la misma lógica de antes)
+            const sortedLevels = exportData.levels.sort((a, b) => {
+                if (a.level !== b.level) return b.level - a.level;
+                if (a.xp !== b.xp) return b.xp - a.xp;
+                return b.messageCount - a.messageCount;
+            });
+
+            // 2. Crear las filas de la tabla
+            sortedLevels.forEach((user, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${user.tag || 'N/A'}</td>
+                    <td>${user.level}</td>
+                    <td>${user.xp}</td>
+                    <td>${user.messageCount}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Ejecutar la función cuando la página carga
+        document.addEventListener('DOMContentLoaded', displayLeaderboard);
+    </script>
+
+</body>
+</html>
